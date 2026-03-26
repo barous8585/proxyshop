@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ProxyShop — Europe vers Afrique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green:       #1A8C5F;
+  --green-light: #22A86F;
+  --green-dim:   rgba(26,140,95,0.1);
+  --green-border:rgba(26,140,95,0.25);
+  --bg:          #F7F5F0;
+  --bg-2:        #FFFFFF;
+  --bg-3:        #F0EDE6;
+  --bg-4:        #E8E4DC;
+  --text:        #1A1714;
+  --text-2:      #6B6459;
+  --text-3:      #A09890;
+  --red:         #C0392B;
+  --red-dim:     rgba(192,57,43,0.1);
+  --amber:       #B45309;
+  --amber-dim:   rgba(180,83,9,0.1);
+  --blue:        #2563EB;
+  --blue-dim:    rgba(37,99,235,0.1);
+  --shadow:      0 4px 20px rgba(0,0,0,0.08);
+  --radius:      14px;
+  --radius-sm:   8px;
+  --radius-xs:   5px;
+  --transition:  0.22s cubic-bezier(0.4,0,0.2,1);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; min-height: 100vh; }
+
+.header { background: rgba(247,245,240,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--green-border); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+.logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--green); }
+.logo span { color: var(--text); font-weight: 400; }
+.header-link { font-size: 11px; font-weight: 600; color: var(--text-2); text-decoration: none; padding: 6px 14px; border: 1px solid rgba(0,0,0,0.1); border-radius: 20px; letter-spacing: 0.5px; transition: all var(--transition); cursor: pointer; background: transparent; }
+.header-link:hover { border-color: var(--green-border); color: var(--green); }
+
+.container { max-width: 480px; margin: 0 auto; padding: 24px 16px 100px; }
+
+.card { background: var(--bg-2); border: 1px solid rgba(0,0,0,0.07); border-radius: var(--radius); padding: 24px 20px; margin-bottom: 16px; box-shadow: var(--shadow); animation: fadeUp 0.3s ease both; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+@keyframes pop { from { transform:scale(0.5); opacity:0; } to { transform:scale(1); opacity:1; } }
+
+.step-label { font-size: 10px; font-weight: 600; color: var(--green); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+h2 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 20px; line-height: 1.3; }
+
+.field { margin-bottom: 14px; }
+.field label { font-size: 10px; font-weight: 600; color: var(--text-2); display: block; margin-bottom: 6px; letter-spacing: 1px; text-transform: uppercase; }
+.field input, .field select, .field textarea { width: 100%; padding: 12px 14px; font-size: 14px; font-family: 'DM Sans', sans-serif; background: var(--bg-3); color: var(--text); border: 1px solid rgba(0,0,0,0.09); border-radius: var(--radius-sm); outline: none; transition: all var(--transition); -webkit-appearance: none; }
+.field input::placeholder { color: var(--text-3); }
+.field input:focus, .field select:focus { border-color: var(--green-border); background: var(--bg-2); box-shadow: 0 0 0 3px var(--green-dim); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.img-preview { width: 100%; height: 150px; background: var(--bg-3); border: 1px dashed rgba(0,0,0,0.12); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: 6px; }
+.img-preview img { width: 100%; height: 100%; object-fit: cover; }
+.img-preview-placeholder { text-align: center; color: var(--text-3); font-size: 12px; }
+.img-preview-placeholder div:first-child { font-size: 26px; margin-bottom: 4px; opacity: 0.4; }
+
+.calc-box { background: var(--green-dim); border: 1px solid var(--green-border); border-radius: var(--radius-sm); padding: 14px; margin: 4px 0 18px; animation: fadeUp 0.25s ease both; }
+.calc-title { font-size: 10px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+.calc-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-2); padding: 3px 0; }
+.calc-row span:last-child { color: var(--text); font-weight: 500; }
+.calc-row.total { font-size: 15px; font-weight: 700; border-top: 1px solid rgba(26,140,95,0.2); margin-top: 6px; padding-top: 10px; }
+.calc-row.total span:last-child { color: var(--green); font-size: 17px; }
+
+.btn-next { width: 100%; padding: 14px; background: var(--green); color: #fff; border: none; border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.3px; cursor: pointer; transition: all var(--transition); }
+.btn-next:hover { background: var(--green-light); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,140,95,0.3); }
+.btn-next:active { transform: translateY(0); }
+.btn-next:disabled { background: var(--bg-4); color: var(--text-3); cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-back { flex: 1; padding: 13px; background: transparent; color: var(--text-2); border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: 14px; cursor: pointer; transition: all var(--transition); }
+.btn-back:hover { border-color: rgba(0,0,0,0.2); color: var(--text); }
+
+.btn-pay { flex: 2; padding: 14px; background: var(--green); color: #fff; border: none; border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: all var(--transition); }
+.btn-pay:hover { background: var(--green-light); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,140,95,0.3); }
+
+.operators { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 6px; }
+.op-btn { padding: 12px 6px; text-align: center; font-size: 11px; font-weight: 600; border: 1px solid rgba(0,0,0,0.09); border-radius: var(--radius-sm); cursor: pointer; color: var(--text-2); background: var(--bg-3); transition: all var(--transition); line-height: 1.4; }
+.op-btn .op-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+.op-btn.active { border-color: var(--green); color: var(--green); background: var(--green-dim); }
+
+.total-display { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; text-align: center; color: var(--green); margin: 20px 0 4px; }
+.total-sublabel { text-align: center; color: var(--text-3); font-size: 12px; margin-bottom: 20px; }
+
+.recap-mini { background: var(--bg-3); border-left: 3px solid var(--green); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 12px 14px; margin-bottom: 18px; }
+.recap-row { font-size: 13px; color: var(--text-2); line-height: 1.9; }
+.recap-row b { color: var(--text); }
+.total-row { font-weight: 600 !important; color: var(--green) !important; }
+
+.confirm-icon { font-size: 50px; text-align: center; margin-bottom: 10px; animation: pop 0.4s cubic-bezier(0.175,0.885,0.32,1.275); }
+.confirm-ref { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; text-align: center; color: var(--green); margin-bottom: 8px; letter-spacing: 1.5px; }
+.confirm-sub { text-align: center; color: var(--text-2); font-size: 13px; margin-bottom: 22px; line-height: 1.7; }
+
+.stepper { display: flex; align-items: center; margin: 16px 0; }
+.step-item { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.step-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--bg-4); border: 1px solid var(--bg-4); margin-bottom: 5px; transition: all 0.3s; }
+.step-item.done .step-dot { background: var(--green); border-color: var(--green); }
+.step-item.active .step-dot { background: var(--green); border-color: var(--green); box-shadow: 0 0 0 3px var(--green-dim); }
+.step-name { font-size: 9px; color: var(--text-3); text-align: center; font-weight: 500; }
+.step-item.done .step-name, .step-item.active .step-name { color: var(--green); font-weight: 600; }
+.step-line { flex: 1; height: 1px; background: var(--bg-4); margin-top: -16px; }
+.step-item.done + .step-line { background: var(--green); }
+
+.statut-badge { font-size: 9px; font-weight: 700; padding: 3px 8px; border-radius: 20px; letter-spacing: 0.8px; text-transform: uppercase; }
+.statut-paye    { background: var(--amber-dim);  color: var(--amber);  border: 1px solid rgba(180,83,9,0.2); }
+.statut-achete  { background: var(--blue-dim);   color: var(--blue);   border: 1px solid rgba(37,99,235,0.2); }
+.statut-expedie { background: rgba(180,83,9,0.1);color: var(--amber);  border: 1px solid rgba(180,83,9,0.2); }
+.statut-arrive  { background: var(--green-dim);  color: var(--green);  border: 1px solid var(--green-border); }
+
+.suivi-card { background: var(--bg-3); border-radius: var(--radius-sm); padding: 14px; }
+.suivi-article { background: var(--bg-2); border-radius: var(--radius-xs); padding: 8px 10px; margin-top: 6px; border: 1px solid rgba(0,0,0,0.06); }
+.suivi-art-nom { font-size: 12px; font-weight: 600; color: var(--text); }
+.suivi-art-detail { font-size: 11px; color: var(--text-2); margin-top: 2px; }
+
+.error-box { background: var(--red-dim); border: 1px solid rgba(192,57,43,0.2); color: var(--red); padding: 12px 14px; border-radius: var(--radius-sm); font-size: 13px; text-align: center; }
+
+.panier-item { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+.panier-item:last-of-type { border-bottom: none; }
+.panier-item-img { width: 50px; height: 50px; border-radius: 8px; background: var(--bg-3); flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.panier-item-img img { width: 100%; height: 100%; object-fit: cover; }
+.panier-item-info { flex: 1; min-width: 0; }
+.panier-item-nom { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.panier-item-detail { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+.panier-item-prix { font-size: 13px; font-weight: 600; color: var(--green); margin-top: 3px; }
+.panier-item-prix span { font-size: 10px; color: var(--text-3); font-weight: 400; margin-left: 4px; }
+.panier-item-del { background: transparent; border: none; color: var(--text-3); cursor: pointer; padding: 6px; border-radius: 6px; flex-shrink: 0; transition: color var(--transition); }
+.panier-item-del:hover { color: var(--red); }
+
+.cart-btn { position: relative; background: transparent; border: 1px solid rgba(0,0,0,0.1); border-radius: 20px; padding: 7px 12px; cursor: pointer; color: var(--text-2); display: flex; align-items: center; transition: all var(--transition); }
+.cart-btn:hover { border-color: var(--green-border); color: var(--green); }
+.cart-badge { position: absolute; top: -6px; right: -6px; background: var(--green); color: #fff; font-size: 10px; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(247,245,240,0.95); backdrop-filter: blur(20px); border-top: 1px solid rgba(0,0,0,0.07); display: flex; z-index: 50; }
+.bottom-nav button { flex: 1; padding: 11px 4px; border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; color: var(--text-3); transition: color var(--transition); }
+.bottom-nav button.nav-active, .bottom-nav button:hover { color: var(--green); }
+.bottom-nav button span { font-size: 9px; font-weight: 600; letter-spacing: 0.3px; }
+
+/* Admin */
+.admin-body .container { max-width: 780px; }
+.stats-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-bottom: 22px; }
+.stat-card { background: var(--bg-2); border: 1px solid rgba(0,0,0,0.07); border-radius: var(--radius); padding: 16px; position: relative; overflow: hidden; box-shadow: var(--shadow); }
+.stat-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--green); transform:scaleX(0); transform-origin:left; transition:transform 0.4s ease; }
+.stat-card:hover::after { transform:scaleX(1); }
+.stat-val { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--text); line-height: 1; margin-bottom: 5px; }
+.stat-label { font-size: 11px; color: var(--text-2); font-weight: 500; }
+.stat-icon { position: absolute; top: 12px; right: 12px; font-size: 20px; opacity: 0.15; }
+
+.filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.filter-btn { padding: 7px 14px; font-size: 11px; font-weight: 600; border: 1px solid rgba(0,0,0,0.09); border-radius: 20px; cursor: pointer; background: var(--bg-2); color: var(--text-2); transition: all var(--transition); }
+.filter-btn:hover { border-color: var(--green-border); color: var(--green); }
+.filter-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
+
+.commande-card { background: var(--bg-2); border: 1px solid rgba(0,0,0,0.07); border-radius: var(--radius); padding: 16px; margin-bottom: 10px; box-shadow: var(--shadow); animation: fadeUp 0.25s ease both; }
+.cmd-ref { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 600; color: var(--green); }
+.cmd-date { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+.cmd-produit { font-size: 14px; font-weight: 600; color: var(--text); margin: 8px 0 2px; }
+.cmd-client { font-size: 12px; color: var(--text-2); margin-bottom: 6px; }
+.cmd-prix { font-size: 15px; font-weight: 700; color: var(--green); margin-bottom: 8px; }
+.cmd-prix small { font-size: 11px; color: var(--text-3); font-weight: 400; margin-left: 6px; }
+.cmd-lien { font-size: 12px; color: var(--blue); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+.cmd-lien:hover { text-decoration: underline; }
+.cmd-note { font-size: 11px; color: var(--text-2); background: var(--bg-3); padding: 7px 10px; border-radius: var(--radius-xs); margin-bottom: 8px; border-left: 2px solid var(--green-border); }
+.btn-status { padding: 7px 12px; font-size: 11px; font-weight: 600; background: var(--bg-3); border: 1px solid rgba(0,0,0,0.09); border-radius: var(--radius-xs); cursor: pointer; color: var(--text-2); transition: all var(--transition); }
+.btn-status:hover { border-color: var(--green-border); color: var(--green); }
+.admin-articles-box { background: var(--bg-3); border-radius: var(--radius-sm); padding: 4px 0; margin: 6px 0 10px; }
+.admin-article-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-bottom: 1px solid rgba(0,0,0,0.04); }
+.admin-article-row:last-child { border-bottom: none; }
+.admin-article-nom { font-size: 12px; font-weight: 600; color: var(--text); }
+.admin-article-detail { font-size: 11px; color: var(--text-2); margin-top: 2px; }
+.formula-preview { background: var(--bg-3); border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius-xs); padding: 10px 14px; font-size: 13px; color: var(--text-2); font-family: monospace; margin-top: 8px; line-height: 1.8; }
+.formula-preview b { color: var(--green); }
+.config-success { background: var(--green-dim); border: 1px solid var(--green-border); color: var(--green); padding: 10px 14px; border-radius: var(--radius-xs); font-size: 12px; font-weight: 600; margin-top: 10px; text-align: center; animation: fadeUp 0.3s ease; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; }
+.modal-box { background: var(--bg-2); border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius); padding: 24px; width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); animation: fadeUp 0.25s ease; }
+.modal-box h3 { font-family: 'Playfair Display', serif; font-size: 17px; margin-bottom: 16px; color: var(--text); }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg-4); border-radius: 2px; }
+
+
+/* Pages */
+.page { display: none; }
+.page.active { display: block; }
+.admin-body-inner .container { max-width: 780px; }
+
+/* Landing extras */
+.hero { text-align:center; padding: 56px 24px 36px; }
+.hero-badge { display:inline-block; background:var(--green-dim); color:var(--green); font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:6px 14px; border-radius:20px; border:1px solid var(--green-border); margin-bottom:22px; }
+.hero-title { font-family:'Playfair Display',serif; font-size:34px; font-weight:700; line-height:1.2; margin-bottom:14px; }
+.hero-title span { color:var(--green); }
+.hero-sub { font-size:15px; color:var(--text-2); line-height:1.7; max-width:320px; margin:0 auto 28px; }
+.hero-cta { display:inline-block; background:var(--green); color:#fff; font-size:15px; font-weight:700; padding:14px 32px; border-radius:var(--radius-sm); text-decoration:none; border:none; cursor:pointer; transition:all var(--transition); font-family:'DM Sans',sans-serif; }
+.hero-cta:hover { background:var(--green-light); transform:translateY(-2px); box-shadow:0 8px 24px rgba(26,140,95,0.3); }
+.brands { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:0 20px 32px; }
+.brand-pill { background:var(--bg-2); border:1px solid rgba(0,0,0,0.08); border-radius:20px; padding:6px 14px; font-size:13px; font-weight:600; color:var(--text-2); }
+.section-title { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; text-align:center; margin-bottom:18px; color:var(--text); }
+.step-card { display:flex; gap:14px; align-items:flex-start; background:var(--bg-2); border:1px solid rgba(0,0,0,0.07); border-radius:var(--radius); padding:16px; margin-bottom:10px; box-shadow:var(--shadow); }
+.step-num { width:34px; height:34px; border-radius:50%; background:var(--green-dim); color:var(--green); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; border:1px solid var(--green-border); }
+.step-info h3 { font-size:14px; font-weight:700; margin-bottom:3px; }
+.step-info p { font-size:13px; color:var(--text-2); line-height:1.6; }
+.ops-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.op-card { background:var(--bg-2); border:1px solid rgba(0,0,0,0.07); border-radius:var(--radius-sm); padding:14px; text-align:center; box-shadow:var(--shadow); }
+.op-card .op-icon { font-size:26px; margin-bottom:5px; }
+.op-card span { font-size:11px; font-weight:600; color:var(--text-2); }
+.faq-item { background:var(--bg-2); border:1px solid rgba(0,0,0,0.07); border-radius:var(--radius-sm); padding:14px; margin-bottom:8px; }
+.faq-q { font-size:13px; font-weight:700; margin-bottom:5px; }
+.faq-a { font-size:13px; color:var(--text-2); line-height:1.6; }
+.footer-cta { background:var(--green); border-radius:var(--radius); padding:28px 20px; margin-bottom:40px; text-align:center; }
+.footer-cta h2 { font-family:'Playfair Display',serif; font-size:22px; color:#fff; margin-bottom:8px; }
+.footer-cta p { font-size:13px; color:rgba(255,255,255,0.8); margin-bottom:16px; }
+.footer-cta button { background:#fff; color:var(--green); font-weight:700; font-size:14px; padding:12px 26px; border-radius:var(--radius-sm); border:none; cursor:pointer; font-family:'DM Sans',sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PAGE LANDING                                               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="page active" id="page-landing">
+<header class="header">
+  <div class="logo">Proxy<span>Shop</span></div>
+  <div style="display:flex;gap:8px">
+    <button class="hero-cta" style="font-size:11px;padding:7px 14px" onclick="goPage('page-app')">Commander →</button>
+    <button class="header-link" onclick="goPage('page-admin')">Admin</button>
+  </div>
+</header>
+<main style="max-width:480px;margin:0 auto;padding:0 16px">
+  <div class="hero">
+    <div class="hero-badge">🌍 Europe → Afrique</div>
+    <h1 class="hero-title">Achetez en Europe,<br/>livré chez <span>vous</span></h1>
+    <p class="hero-sub">Zara, Mango, H&M… Commandez depuis l'Afrique et payez en Mobile Money.</p>
+    <button class="hero-cta" onclick="goPage('page-app')">Commencer ma commande →</button>
+  </div>
+  <div class="brands">
+    <div class="brand-pill">Zara</div><div class="brand-pill">Mango</div><div class="brand-pill">H&M</div>
+    <div class="brand-pill">Bershka</div><div class="brand-pill">Pull&Bear</div><div class="brand-pill">Shein</div>
+    <div class="brand-pill">ASOS</div><div class="brand-pill">& bien plus…</div>
+  </div>
+  <div style="padding-bottom:28px">
+    <h2 class="section-title">Comment ça marche ?</h2>
+    <div class="step-card"><div class="step-num">1</div><div class="step-info"><h3>Trouvez votre article</h3><p>Copiez le lien du produit depuis Zara, Mango ou H&M et collez-le dans notre formulaire.</p></div></div>
+    <div class="step-card"><div class="step-num">2</div><div class="step-info"><h3>Recevez le prix total</h3><p>Le prix est converti en FCFA incluant notre commission et les frais de port.</p></div></div>
+    <div class="step-card"><div class="step-num">3</div><div class="step-info"><h3>Payez en Mobile Money</h3><p>Orange Money, MTN MoMo ou Moov Money — en quelques secondes.</p></div></div>
+    <div class="step-card"><div class="step-num">4</div><div class="step-info"><h3>Recevez votre colis</h3><p>Nous achetons l'article en Europe et vous l'expédions. Suivi disponible.</p></div></div>
+  </div>
+  <div style="padding-bottom:28px">
+    <h2 class="section-title">Paiement accepté</h2>
+    <div class="ops-grid">
+      <div class="op-card"><div class="op-icon">🟠</div><span>Orange Money</span></div>
+      <div class="op-card"><div class="op-icon">🟡</div><span>MTN MoMo</span></div>
+      <div class="op-card"><div class="op-icon">🔵</div><span>Moov Money</span></div>
+    </div>
+  </div>
+  <div style="padding-bottom:28px">
+    <h2 class="section-title">Questions fréquentes</h2>
+    <div class="faq-item"><div class="faq-q">Combien de temps pour recevoir mon colis ?</div><div class="faq-a">En général 7 à 14 jours après paiement, selon votre pays.</div></div>
+    <div class="faq-item"><div class="faq-q">Comment suivre ma commande ?</div><div class="faq-a">Vous recevez une référence unique. Utilisez l'onglet "Suivi" dans l'app.</div></div>
+    <div class="faq-item"><div class="faq-q">Puis-je commander plusieurs articles ?</div><div class="faq-a">Oui ! Ajoutez autant d'articles que vous voulez dans votre panier.</div></div>
+    <div class="faq-item"><div class="faq-q">Rupture de stock ?</div><div class="faq-a">Remboursement intégral sur votre Mobile Money dans les 48h.</div></div>
+  </div>
+  <div class="footer-cta">
+    <h2>Prêt à commander ?</h2>
+    <p>Rejoignez des centaines de clients satisfaits en Afrique.</p>
+    <button onclick="goPage('page-app')">Commencer maintenant →</button>
+  </div>
+</main>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PAGE APP CLIENT                                            -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="page" id="page-app">
+<header class="header">
+  <button class="logo" onclick="goPage('page-landing')" style="background:none;border:none;cursor:pointer;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--green)">Proxy<span style="color:var(--text);font-weight:400">Shop</span></button>
+  <div style="display:flex;align-items:center;gap:10px">
+    <button class="cart-btn" onclick="showSection('step-panier');setNav(1)" id="cart-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+      <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+    </button>
+    <button class="header-link" onclick="goPage('page-admin')">Admin</button>
+  </div>
+</header>
+<main class="container">
+  <section class="card" id="step-produit">
+    <div class="step-label">Ajouter un article</div>
+    <h2>Quel article voulez-vous ?</h2>
+    <div class="field"><label>Lien du produit</label><input type="url" id="lien" placeholder="https://www.zara.com/fr/fr/…"/></div>
+    <div class="field"><label>Nom du produit</label><input type="text" id="nom_produit" placeholder="Ex : Veste en jean oversize bleue"/></div>
+    <div class="field">
+      <label>Image du produit (URL)</label>
+      <input type="url" id="image_url" placeholder="https://…/photo.jpg" oninput="previewImage(this.value)"/>
+      <div class="img-preview" id="img-preview"><div class="img-preview-placeholder"><div>🖼️</div><div>L'aperçu apparaîtra ici</div></div></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Taille</label><input type="text" id="taille" placeholder="S, M, 38…"/></div>
+      <div class="field"><label>Couleur</label><input type="text" id="couleur" placeholder="Noir, Bleu…"/></div>
+    </div>
+    <div class="field"><label>Prix affiché (€)</label><input type="number" id="prix_euro" placeholder="49.95" min="0" step="0.01" oninput="calculer()"/></div>
+    <div class="calc-box" id="calc-box" style="display:none">
+      <div class="calc-title">✦ Estimation du coût</div>
+      <div class="calc-row"><span>Prix Europe</span><span id="c-euro">—</span></div>
+      <div class="calc-row"><span>Conversion (×<span id="c-taux">660</span>)</span><span id="c-base">—</span></div>
+      <div class="calc-row"><span>Commission</span><span id="c-comm">—</span></div>
+      <div class="calc-row"><span>Frais de port</span><span id="c-port">—</span></div>
+      <div class="calc-row total"><span>Sous-total</span><span id="c-total">—</span></div>
+    </div>
+    <button class="btn-next" id="btn-ajouter" onclick="ajouterAuPanier()">+ Ajouter au panier</button>
+  </section>
+  <section class="card" id="step-panier" style="display:none">
+    <div class="step-label">Mon panier</div>
+    <h2 id="panier-titre">0 article</h2>
+    <div id="panier-vide" style="text-align:center;padding:28px 0;color:var(--text-3)">
+      <div style="font-size:36px;margin-bottom:8px;opacity:.3">🛒</div>
+      <div style="font-size:13px">Votre panier est vide</div>
+      <button class="btn-back" style="margin-top:14px;width:auto;padding:9px 18px" onclick="showSection('step-produit');setNav(0)">+ Ajouter un article</button>
+    </div>
+    <div id="panier-items"></div>
+    <div id="panier-footer" style="display:none">
+      <div style="height:1px;background:rgba(0,0,0,0.06);margin:4px 0 14px"></div>
+      <div class="calc-row" style="font-size:13px;margin-bottom:4px"><span style="color:var(--text-2)">Total Europe</span><span id="pt-euro">—</span></div>
+      <div class="total-display" id="pt-fcfa">—</div>
+      <div class="total-sublabel">FCFA — total panier</div>
+      <button class="btn-next" style="margin-top:6px" onclick="showSection('step-client')">Commander →</button>
+      <button class="btn-back" style="width:100%;margin-top:8px" onclick="showSection('step-produit');setNav(0)">+ Ajouter un article</button>
+    </div>
+  </section>
+  <section class="card" id="step-client" style="display:none">
+    <div class="step-label">Étape 1/2 — Vos informations</div>
+    <h2>Qui êtes-vous ?</h2>
+    <div class="recap-mini" id="recap-mini"></div>
+    <div class="field"><label>Nom complet</label><input type="text" id="client_nom" placeholder="Ex : Koné Aminata"/></div>
+    <div class="field"><label>Numéro de téléphone</label><input type="tel" id="client_tel" placeholder="+225 07 xx xx xx xx"/></div>
+    <div class="field">
+      <label>Pays de livraison</label>
+      <select id="client_pays">
+        <option value="">— Sélectionner —</option>
+        <option>Côte d'Ivoire</option><option>Sénégal</option><option>Mali</option>
+        <option>Burkina Faso</option><option>Guinée</option><option>Cameroun</option>
+        <option>Bénin</option><option>Togo</option><option>Niger</option><option>Congo</option><option>Gabon</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-back" onclick="showSection('step-panier');setNav(1)">← Panier</button>
+      <button class="btn-next" style="flex:2" onclick="goToPaiement()">Continuer →</button>
+    </div>
+  </section>
+  <section class="card" id="step-paiement" style="display:none">
+    <div class="step-label">Étape 2/2 — Paiement</div>
+    <h2>Payer par Mobile Money</h2>
+    <div class="recap-mini" id="recap-paiement"></div>
+    <div class="field">
+      <label>Opérateur</label>
+      <div class="operators">
+        <div class="op-btn active" data-op="Orange Money" onclick="selectOp(this)"><span class="op-icon">🟠</span>Orange Money</div>
+        <div class="op-btn" data-op="MTN MoMo" onclick="selectOp(this)"><span class="op-icon">🟡</span>MTN MoMo</div>
+        <div class="op-btn" data-op="Moov Money" onclick="selectOp(this)"><span class="op-icon">🔵</span>Moov Money</div>
+      </div>
+    </div>
+    <div class="total-display" id="total-display">—</div>
+    <div class="total-sublabel">FCFA à régler via Mobile Money</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-back" onclick="showSection('step-client')">← Retour</button>
+      <button class="btn-pay" onclick="confirmerCommande()">📱 Confirmer & payer</button>
+    </div>
+  </section>
+  <section class="card" id="step-confirm" style="display:none;text-align:center">
+    <div class="confirm-icon">✅</div>
+    <h2 style="text-align:center">Commande confirmée !</h2>
+    <div class="confirm-ref" id="confirm-ref"></div>
+    <p class="confirm-sub">Notez votre référence.<br/>Vous serez contacté dès que vos articles sont achetés en Europe.</p>
+    <button class="btn-next" style="margin-bottom:10px" onclick="goSuivi()">📦 Suivre ma commande</button>
+    <button class="btn-back" style="width:100%" onclick="resetApp()">Nouvelle commande</button>
+  </section>
+  <section class="card" id="step-suivi" style="display:none">
+    <div class="step-label">Suivi</div>
+    <h2>Où est mon colis ?</h2>
+    <div class="field"><label>Référence</label><input type="text" id="suivi-ref" placeholder="CMD-2025-0001" style="text-transform:uppercase"/></div>
+    <button class="btn-next" onclick="rechercherSuivi()">🔍 Rechercher</button>
+    <div id="suivi-result" style="margin-top:18px"></div>
+    <button class="btn-back" style="margin-top:12px;width:100%" onclick="showSection('step-produit');setNav(0)">← Accueil</button>
+  </section>
+  <section class="card" id="step-historique" style="display:none">
+    <div class="step-label">Historique</div>
+    <h2>Mes commandes</h2>
+    <div class="field"><label>Votre numéro de téléphone</label><input type="tel" id="hist-tel" placeholder="+225 07 xx xx xx xx"/></div>
+    <button class="btn-next" onclick="rechercherHistorique()">🔍 Retrouver mes commandes</button>
+    <div id="hist-result" style="margin-top:18px"></div>
+    <button class="btn-back" style="margin-top:12px;width:100%" onclick="showSection('step-produit');setNav(0)">← Accueil</button>
+  </section>
+</main>
+<nav class="bottom-nav">
+  <button id="nav-0" class="nav-active" onclick="showSection('step-produit');setNav(0)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Ajouter</span>
+  </button>
+  <button id="nav-1" onclick="showSection('step-panier');setNav(1)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg><span>Panier</span>
+  </button>
+  <button id="nav-2" onclick="showSection('step-suivi');setNav(2)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span>Suivi</span>
+  </button>
+  <button id="nav-3" onclick="showSection('step-historique');setNav(3)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Historique</span>
+  </button>
+</nav>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PAGE ADMIN                                                 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="page" id="page-admin">
+<div id="admin-login" style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;background:var(--bg)">
+  <div style="width:100%;max-width:360px">
+    <div style="text-align:center;margin-bottom:26px">
+      <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--green);margin-bottom:6px">ProxyShop</div>
+      <div style="font-size:12px;color:var(--text-2)">Espace administrateur</div>
+    </div>
+    <div class="card">
+      <div class="step-label">Connexion</div>
+      <h2 style="margin-bottom:18px">Mot de passe</h2>
+      <div class="field"><label>Mot de passe admin</label><input type="password" id="login-pwd" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+      <div id="login-err" style="display:none;margin-bottom:10px" class="error-box">Mot de passe incorrect</div>
+      <button class="btn-next" onclick="doLogin()">Entrer →</button>
+      <div style="margin-top:12px;font-size:11px;color:var(--text-3);text-align:center">Par défaut : <b style="color:var(--text-2)">admin123</b></div>
+    </div>
+  </div>
+</div>
+<div id="admin-dashboard" style="display:none">
+  <header class="header">
+    <div class="logo">Proxy<span>Shop</span> <span style="font-size:11px;color:var(--text-3);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:6px">ADMIN</span></div>
+    <div style="display:flex;gap:8px">
+      <button class="header-link" onclick="goPage('page-landing')">← Boutique</button>
+      <button class="header-link" onclick="doLogout()">Déconnexion</button>
+    </div>
+  </header>
+  <main class="container admin-body-inner" style="padding-top:22px;padding-bottom:40px">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-val" id="s-total">0</div><div class="stat-label">Commandes totales</div></div>
+      <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-val" id="s-encaisse">0</div><div class="stat-label">FCFA encaissés</div></div>
+      <div class="stat-card"><div class="stat-icon">🛒</div><div class="stat-val" id="s-paye">0</div><div class="stat-label">À acheter</div></div>
+      <div class="stat-card"><div class="stat-icon">✈️</div><div class="stat-val" id="s-transit">0</div><div class="stat-label">En transit</div></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <input type="text" id="search-input" placeholder="🔍 Rechercher nom, téléphone, ref…" oninput="renderCommandes()" style="flex:1;padding:10px 14px;font-size:13px;border:1px solid rgba(0,0,0,0.09);border-radius:var(--radius-sm);background:var(--bg-2);color:var(--text);outline:none"/>
+      <button class="btn-status" onclick="exportCSV()" style="white-space:nowrap;padding:10px 14px">📥 CSV</button>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="setFiltre('',this)">Toutes</button>
+      <button class="filter-btn" onclick="setFiltre('paye',this)">Payé</button>
+      <button class="filter-btn" onclick="setFiltre('achete',this)">Acheté</button>
+      <button class="filter-btn" onclick="setFiltre('expedie',this)">Expédié</button>
+      <button class="filter-btn" onclick="setFiltre('arrive',this)">Arrivé</button>
+    </div>
+    <div id="commandes-list"></div>
+    <div class="card" style="margin-top:24px">
+      <div class="step-label">Configuration</div>
+      <h2 style="margin-bottom:18px">Formule de prix</h2>
+      <div class="row2">
+        <div class="field"><label>Taux de change (€ → FCFA)</label><input type="number" id="p-taux" step="1" oninput="majFormule()"/></div>
+        <div class="field"><label>Commission (FCFA)</label><input type="number" id="p-comm" step="100" oninput="majFormule()"/></div>
+      </div>
+      <div class="field"><label>Frais de port (FCFA)</label><input type="number" id="p-port" step="100" oninput="majFormule()"/></div>
+      <div class="formula-preview">(Prix € × <b id="fp-taux">—</b>) + <b id="fp-comm">—</b> + <b id="fp-port">—</b> = <b>Total FCFA</b></div>
+      <button class="btn-next" style="margin-top:14px" onclick="sauvegarderConfig()">💾 Sauvegarder</button>
+      <div id="config-ok" style="display:none" class="config-success">✓ Configuration sauvegardée</div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="step-label">Sécurité</div>
+      <h2 style="margin-bottom:18px">Changer le mot de passe</h2>
+      <div class="field"><label>Nouveau mot de passe</label><input type="password" id="new-pwd" placeholder="Minimum 6 caractères"/></div>
+      <div class="field"><label>Confirmer</label><input type="password" id="confirm-pwd" placeholder="Répéter"/></div>
+      <button class="btn-next" onclick="changerPassword()">Changer →</button>
+      <div id="pwd-ok" style="display:none" class="config-success">✓ Mot de passe mis à jour</div>
+      <div id="pwd-err" style="display:none" class="error-box">Les mots de passe ne correspondent pas</div>
+    </div>
+  </main>
+</div>
+</div>
+
+<!-- Modal statut -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box">
+    <div class="step-label">Mise à jour</div>
+    <h3 id="modal-ref"></h3>
+    <div class="field">
+      <label>Nouveau statut</label>
+      <select id="modal-statut">
+        <option value="paye">💛 Payé — En attente</option>
+        <option value="achete">🔵 Acheté en Europe</option>
+        <option value="expedie">🟡 Expédié</option>
+        <option value="arrive">🟢 Arrivé au pays</option>
+      </select>
+    </div>
+    <div class="field"><label>Note interne</label><input type="text" id="modal-note" placeholder="N° suivi, commentaire…"/></div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn-back" onclick="closeModal()">Annuler</button>
+      <button class="btn-next" style="flex:2" onclick="confirmerStatut()">Mettre à jour →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// NAVIGATION PAGES
+// ══════════════════════════════════════════════════════════════
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (id==='page-admin') initAdminPage();
+}
+
+// ══════════════════════════════════════════════════════════════
+// DONNÉES PARTAGÉES
+// ══════════════════════════════════════════════════════════════
+function getConfig() { return JSON.parse(localStorage.getItem('ps_config')||'{}') || {taux_change:660,commission:3500,frais_port:5000}; }
+function getCommandes() { return JSON.parse(localStorage.getItem('ps_commandes')||'[]'); }
+function saveCommandes(c) { localStorage.setItem('ps_commandes',JSON.stringify(c)); }
+function fcfa(n) { return Math.round(n).toLocaleString('fr-FR')+' FCFA'; }
+function kfcfa(n) { return n>=1000000?(n/1000000).toFixed(1)+'M':n>=1000?Math.round(n/1000)+'k':Math.round(n); }
+
+// ══════════════════════════════════════════════════════════════
+// APP CLIENT
+// ══════════════════════════════════════════════════════════════
+let panier=[], operateur='Orange Money', derniereRef='';
+
+function previewImage(url) {
+  const d=document.getElementById('img-preview');
+  d.innerHTML = url&&url.startsWith('http')
+    ? `<img src="${url}" onerror="this.parentElement.innerHTML='<div class=\'img-preview-placeholder\'><div>⚠️</div><div>Image non accessible</div></div>'"/>`
+    : '<div class="img-preview-placeholder"><div>🖼️</div><div>L'aperçu apparaîtra ici</div></div>';
+}
+
+function calculer() {
+  const prix=parseFloat(document.getElementById('prix_euro').value);
+  const cfg=getConfig(); const box=document.getElementById('calc-box');
+  if(!prix||prix<=0){box.style.display='none';return;}
+  const base=Math.round(prix*cfg.taux_change), total=base+cfg.commission+cfg.frais_port;
+  document.getElementById('c-euro').textContent=prix.toFixed(2)+' €';
+  document.getElementById('c-taux').textContent=cfg.taux_change;
+  document.getElementById('c-base').textContent=fcfa(base);
+  document.getElementById('c-comm').textContent=fcfa(cfg.commission);
+  document.getElementById('c-port').textContent=fcfa(cfg.frais_port);
+  document.getElementById('c-total').textContent=fcfa(total);
+  box.style.display='block';
+}
+
+function ajouterAuPanier() {
+  const lien=document.getElementById('lien').value.trim();
+  const nom=document.getElementById('nom_produit').value.trim();
+  const prix=parseFloat(document.getElementById('prix_euro').value);
+  if(!lien){shake('lien');return;} if(!nom){shake('nom_produit');return;} if(!prix){shake('prix_euro');return;}
+  const cfg=getConfig();
+  panier.push({id:Date.now(),lien_produit:lien,nom_produit:nom,
+    image_url:document.getElementById('image_url').value.trim()||null,
+    taille:document.getElementById('taille').value.trim()||null,
+    couleur:document.getElementById('couleur').value.trim()||null,
+    prix_euro:prix, prix_fcfa:Math.round(prix*cfg.taux_change)+cfg.commission+cfg.frais_port});
+  mettreAJourPanier(); viderFormulaire();
+  const btn=document.getElementById('btn-ajouter');
+  btn.textContent='✓ Ajouté !'; btn.style.background='var(--green-light)';
+  setTimeout(()=>{btn.textContent='+ Ajouter au panier';btn.style.background='';},1800);
+}
+
+function mettreAJourPanier() {
+  const nb=panier.length;
+  const badge=document.getElementById('cart-badge');
+  badge.textContent=nb; badge.style.display=nb>0?'flex':'none';
+  document.getElementById('panier-titre').textContent=nb===0?'0 article':nb===1?'1 article':`${nb} articles`;
+  document.getElementById('panier-vide').style.display=nb===0?'block':'none';
+  document.getElementById('panier-footer').style.display=nb===0?'none':'block';
+  const tE=panier.reduce((s,a)=>s+a.prix_euro,0), tF=panier.reduce((s,a)=>s+a.prix_fcfa,0);
+  document.getElementById('pt-euro').textContent=tE.toFixed(2)+' €';
+  document.getElementById('pt-fcfa').textContent=fcfa(tF);
+  document.getElementById('panier-items').innerHTML=panier.map(a=>`
+    <div class="panier-item">
+      <div class="panier-item-img">${a.image_url?`<img src="${a.image_url}" onerror="this.style.display='none'"/>`:'<div style="font-size:22px;opacity:.3">🛍️</div>'}</div>
+      <div class="panier-item-info">
+        <div class="panier-item-nom">${a.nom_produit}</div>
+        <div class="panier-item-detail">${[a.taille,a.couleur].filter(Boolean).join(' · ')||''}</div>
+        <div class="panier-item-prix">${fcfa(a.prix_fcfa)}<span>${a.prix_euro.toFixed(2)} €</span></div>
+      </div>
+      <button class="panier-item-del" onclick="supprimerArticle(${a.id})">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
+      </button>
+    </div>`).join('');
+}
+
+function supprimerArticle(id){panier=panier.filter(a=>a.id!==id);mettreAJourPanier();}
+
+function showSection(id){
+  document.querySelectorAll('#page-app section.card').forEach(s=>s.style.display='none');
+  document.getElementById(id).style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function setNav(idx){document.querySelectorAll('.bottom-nav button').forEach((b,i)=>b.classList.toggle('nav-active',i===idx));}
+
+function goToPaiement(){
+  const nom=document.getElementById('client_nom').value.trim();
+  const tel=document.getElementById('client_tel').value.trim();
+  const pays=document.getElementById('client_pays').value;
+  if(!nom){shake('client_nom');return;} if(!tel){shake('client_tel');return;} if(!pays){shake('client_pays');return;}
+  const tF=panier.reduce((s,a)=>s+a.prix_fcfa,0);
+  document.getElementById('recap-paiement').innerHTML=`<div class="recap-row"><b>${nom}</b> · ${tel} · ${pays}</div><div class="recap-row total-row">${panier.length} article${panier.length>1?'s':''} · ${fcfa(tF)}</div>`;
+  document.getElementById('total-display').textContent=fcfa(tF);
+  showSection('step-paiement');
+}
+
+function selectOp(el){document.querySelectorAll('.op-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');operateur=el.dataset.op;}
+
+function confirmerCommande(){
+  if(!panier.length){alert('Votre panier est vide.');return;}
+  const cmds=getCommandes();
+  const ref=`CMD-${new Date().getFullYear()}-${String(cmds.length+1).padStart(4,'0')}`;
+  const tF=panier.reduce((s,a)=>s+a.prix_fcfa,0), tE=panier.reduce((s,a)=>s+a.prix_euro,0);
+  cmds.push({ref,statut:'paye',
+    client_nom:document.getElementById('client_nom').value.trim(),
+    client_tel:document.getElementById('client_tel').value.trim(),
+    client_pays:document.getElementById('client_pays').value,
+    operateur, articles:[...panier], nb_articles:panier.length,
+    total_euro:Math.round(tE*100)/100, total_fcfa:tF,
+    created_at:new Date().toISOString(), notes_admin:null});
+  saveCommandes(cmds);
+  derniereRef=ref; document.getElementById('confirm-ref').textContent=ref;
+  showSection('step-confirm');
+}
+
+function rechercherSuivi(){
+  const ref=document.getElementById('suivi-ref').value.trim().toUpperCase();
+  if(!ref)return;
+  const div=document.getElementById('suivi-result');
+  const cmd=getCommandes().find(c=>c.ref===ref);
+  if(!cmd){div.innerHTML='<div class="error-box">Commande introuvable.</div>';return;}
+  afficherSuivi(div,cmd);
+}
+
+function afficherSuivi(div,cmd){
+  const sl=['paye','achete','expedie','arrive'], lb=['Payé','Acheté','Expédié','Arrivé'];
+  const idx=sl.indexOf(cmd.statut);
+  const steps=sl.map((s,i)=>`<div class="step-item ${i<=idx?'done':''} ${i===idx?'active':''}"><div class="step-dot"></div><div class="step-name">${lb[i]}</div></div>${i<3?'<div class="step-line"></div>':''}`).join('');
+  const arts=(cmd.articles||[]).map(a=>`<div class="suivi-article"><div class="suivi-art-nom">${a.nom_produit}</div><div class="suivi-art-detail">${[a.taille,a.couleur].filter(Boolean).join(' · ')} — ${fcfa(a.prix_fcfa)}</div></div>`).join('');
+  div.innerHTML=`<div class="suivi-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div style="font-size:13px;font-weight:700;color:var(--green)">${cmd.ref}</div><span class="statut-badge statut-${cmd.statut}">${(lb[idx]||cmd.statut).toUpperCase()}</span></div><div style="font-size:12px;color:var(--text-2);margin-bottom:10px">${cmd.nb_articles} article${cmd.nb_articles>1?'s':''} · ${fcfa(cmd.total_fcfa)}</div><div class="stepper">${steps}</div><div style="margin-top:8px">${arts}</div></div>`;
+}
+
+function rechercherHistorique(){
+  const tel=document.getElementById('hist-tel').value.trim().replace(/\s/g,'');
+  if(!tel){shake('hist-tel');return;}
+  const div=document.getElementById('hist-result');
+  const cmds=getCommandes().filter(c=>c.client_tel.replace(/\s/g,'').includes(tel));
+  if(!cmds.length){div.innerHTML='<div class="error-box">Aucune commande trouvée pour ce numéro.</div>';return;}
+  const lb=['Payé','Acheté','Expédié','Arrivé'], sl=['paye','achete','expedie','arrive'];
+  div.innerHTML=`<div style="font-size:12px;color:var(--text-2);margin-bottom:10px">${cmds.length} commande${cmds.length>1?'s':''} trouvée${cmds.length>1?'s':''}.</div>`+
+    cmds.map(c=>{const idx=sl.indexOf(c.statut);return`<div class="suivi-card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><div style="font-size:13px;font-weight:700;color:var(--green)">${c.ref}</div><span class="statut-badge statut-${c.statut}">${(lb[idx]||c.statut).toUpperCase()}</span></div><div style="font-size:12px;color:var(--text-2);margin-bottom:4px">${c.nb_articles} article${c.nb_articles>1?'s':''} · ${fcfa(c.total_fcfa)}</div><div style="font-size:11px;color:var(--text-3);margin-bottom:8px">${new Date(c.created_at).toLocaleDateString('fr-FR')}</div><button class="btn-back" style="width:auto;padding:6px 12px;font-size:11px" onclick="document.getElementById('suivi-ref').value='${c.ref}';showSection('step-suivi');setNav(2);rechercherSuivi()">Voir le suivi →</button></div>`;}).join('');
+}
+
+function goSuivi(){document.getElementById('suivi-ref').value=derniereRef;showSection('step-suivi');setNav(2);rechercherSuivi();}
+
+function viderFormulaire(){
+  ['lien','nom_produit','image_url','taille','couleur','prix_euro'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('calc-box').style.display='none';
+  document.getElementById('img-preview').innerHTML='<div class="img-preview-placeholder"><div>🖼️</div><div>L'aperçu apparaîtra ici</div></div>';
+}
+
+function resetApp(){
+  panier=[];mettreAJourPanier();viderFormulaire();
+  ['client_nom','client_tel'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('client_pays').value=''; derniereRef='';
+  showSection('step-produit'); setNav(0);
+}
+
+function shake(id){
+  const el=document.getElementById(id);
+  el.style.borderColor='var(--red)'; el.style.boxShadow='0 0 0 3px rgba(192,57,43,0.15)';
+  setTimeout(()=>{el.style.borderColor='';el.style.boxShadow='';},1500); el.focus();
+}
+
+// ══════════════════════════════════════════════════════════════
+// ADMIN
+// ══════════════════════════════════════════════════════════════
+const STATUT_LABELS={paye:'Payé',achete:'Acheté',expedie:'Expédié',arrive:'Arrivé'};
+let currentRef='', filtreActif='';
+
+function getPassword(){return localStorage.getItem('ps_admin_pwd')||'admin123';}
+
+function doLogin(){
+  const pwd=document.getElementById('login-pwd').value;
+  if(pwd===getPassword()){
+    sessionStorage.setItem('ps_auth','1');
+    document.getElementById('admin-login').style.display='none';
+    document.getElementById('admin-dashboard').style.display='block';
+    chargerStats();renderCommandes();chargerConfig();
+  } else {
+    document.getElementById('login-err').style.display='block';
+    document.getElementById('login-pwd').value='';
+    document.getElementById('login-pwd').focus();
+  }
+}
+
+function doLogout(){sessionStorage.removeItem('ps_auth');document.getElementById('admin-dashboard').style.display='none';document.getElementById('admin-login').style.display='flex';}
+
+function changerPassword(){
+  const np=document.getElementById('new-pwd').value, cp=document.getElementById('confirm-pwd').value;
+  const ok=document.getElementById('pwd-ok'), err=document.getElementById('pwd-err');
+  ok.style.display='none'; err.style.display='none';
+  if(np.length<6){err.textContent='Minimum 6 caractères';err.style.display='block';return;}
+  if(np!==cp){err.textContent='Les mots de passe ne correspondent pas';err.style.display='block';return;}
+  localStorage.setItem('ps_admin_pwd',np); ok.style.display='block';
+  document.getElementById('new-pwd').value=''; document.getElementById('confirm-pwd').value='';
+  setTimeout(()=>ok.style.display='none',3000);
+}
+
+function initAdminPage(){
+  if(sessionStorage.getItem('ps_auth')==='1'){
+    document.getElementById('admin-login').style.display='none';
+    document.getElementById('admin-dashboard').style.display='block';
+    chargerStats();renderCommandes();chargerConfig();
+  } else {
+    document.getElementById('admin-login').style.display='flex';
+    document.getElementById('admin-dashboard').style.display='none';
+    setTimeout(()=>document.getElementById('login-pwd').focus(),100);
+  }
+}
+
+function chargerStats(){
+  const cmds=getCommandes();
+  document.getElementById('s-total').textContent=cmds.length;
+  document.getElementById('s-encaisse').textContent=kfcfa(cmds.reduce((s,c)=>s+c.total_fcfa,0));
+  document.getElementById('s-paye').textContent=cmds.filter(c=>c.statut==='paye').length;
+  document.getElementById('s-transit').textContent=cmds.filter(c=>c.statut==='expedie').length;
+}
+
+function setFiltre(f,btn){filtreActif=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderCommandes();}
+
+function renderCommandes(){
+  const search=(document.getElementById('search-input')?.value||'').toLowerCase();
+  let cmds=getCommandes().slice().reverse();
+  if(filtreActif) cmds=cmds.filter(c=>c.statut===filtreActif);
+  if(search) cmds=cmds.filter(c=>c.ref.toLowerCase().includes(search)||c.client_nom.toLowerCase().includes(search)||c.client_tel.includes(search));
+  const list=document.getElementById('commandes-list');
+  if(!cmds.length){list.innerHTML='<div style="text-align:center;padding:36px;color:var(--text-3)"><div style="font-size:30px;opacity:.3;margin-bottom:8px">📭</div><div style="font-size:13px">Aucune commande</div></div>';return;}
+  list.innerHTML=cmds.map((c,i)=>{
+    const arts=(c.articles||[]).map(a=>`<div class="admin-article-row"><div><div class="admin-article-nom">${a.nom_produit}</div><div class="admin-article-detail">${[a.taille,a.couleur].filter(Boolean).join(' · ')||'—'} · ${a.prix_euro}€ → ${fcfa(a.prix_fcfa)}</div></div><a class="cmd-lien" href="${a.lien_produit}" target="_blank" style="white-space:nowrap;margin:0"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Ouvrir ↗</a></div>`).join('');
+    return`<div class="commande-card" style="animation-delay:${i*0.04}s"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px"><div><div class="cmd-ref">${c.ref}</div><div class="cmd-date">${new Date(c.created_at).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'})} · ${c.operateur}</div></div><span class="statut-badge statut-${c.statut}">${(STATUT_LABELS[c.statut]||c.statut).toUpperCase()}</span></div><div class="cmd-client">👤 ${c.client_nom} · ${c.client_tel} · ${c.client_pays}</div><div class="cmd-prix">${fcfa(c.total_fcfa)}<small>(${c.total_euro} €) · ${c.nb_articles} article${c.nb_articles>1?'s':''}</small></div><div class="admin-articles-box">${arts}</div>${c.notes_admin?`<div class="cmd-note">📝 ${c.notes_admin}</div>`:''}<button class="btn-status" onclick="openModal('${c.ref}','${c.statut}')">✏️ Changer le statut</button></div>`;
+  }).join('');
+}
+
+function openModal(ref,statut){currentRef=ref;document.getElementById('modal-ref').textContent=ref;document.getElementById('modal-statut').value=statut;document.getElementById('modal-note').value='';document.getElementById('modal-overlay').style.display='flex';}
+function closeModal(){document.getElementById('modal-overlay').style.display='none';}
+
+function confirmerStatut(){
+  const cmds=getCommandes(); const idx=cmds.findIndex(c=>c.ref===currentRef);
+  if(idx===-1)return;
+  cmds[idx].statut=document.getElementById('modal-statut').value;
+  const note=document.getElementById('modal-note').value.trim();
+  if(note) cmds[idx].notes_admin=note;
+  saveCommandes(cmds); closeModal(); chargerStats(); renderCommandes();
+}
+
+function chargerConfig(){
+  const cfg=getConfig();
+  document.getElementById('p-taux').value=cfg.taux_change;
+  document.getElementById('p-comm').value=cfg.commission;
+  document.getElementById('p-port').value=cfg.frais_port;
+  majFormule();
+}
+
+function majFormule(){
+  document.getElementById('fp-taux').textContent=document.getElementById('p-taux').value;
+  document.getElementById('fp-comm').textContent=parseInt(document.getElementById('p-comm').value||0).toLocaleString('fr-FR');
+  document.getElementById('fp-port').textContent=parseInt(document.getElementById('p-port').value||0).toLocaleString('fr-FR');
+}
+
+function sauvegarderConfig(){
+  localStorage.setItem('ps_config',JSON.stringify({taux_change:parseFloat(document.getElementById('p-taux').value),commission:parseFloat(document.getElementById('p-comm').value),frais_port:parseFloat(document.getElementById('p-port').value)}));
+  const ok=document.getElementById('config-ok'); ok.style.display='block';
+  setTimeout(()=>ok.style.display='none',3000);
+}
+
+function exportCSV(){
+  const cmds=getCommandes();
+  const rows=[['Référence','Date','Client','Téléphone','Pays','Opérateur','Nb articles','Total €','Total FCFA','Statut','Notes']];
+  cmds.forEach(c=>rows.push([c.ref,new Date(c.created_at).toLocaleDateString('fr-FR'),c.client_nom,c.client_tel,c.client_pays,c.operateur,c.nb_articles,c.total_euro,c.total_fcfa,STATUT_LABELS[c.statut]||c.statut,c.notes_admin||'']));
+  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
+  a.download=`commandes_proxyshop_${new Date().toISOString().slice(0,10)}.csv`; a.click();
+}
+</script>
+</body>
+</html>
